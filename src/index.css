@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #FAF6F0;
+  --color-linen: #F2EBE1;
+  --color-parchment: #FFFDFA;
+  --color-stone-line: #DED4C5;
+  --color-stone-muted: #C7BAA8;
+
+  --color-ink: #1C1817;
+  --color-ink-secondary: #4B433E;
+  --color-ink-muted: #6C6158;
+
+  --color-wine: #6E2130;
+  --color-wine-deep: #4F1520;
+  --color-wine-soft: #F6E9EC;
+  --color-brass: #B08456;
+  --color-brass-soft: #F5ECE0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm subtle editorial canvas glow with fine paper texture */
+.hero-warm-canvas {
+  background-color: #FAF6F0;
+  background-image:
+    radial-gradient(62% 56% at 84% 24%, rgba(110, 33, 48, 0.1) 0%, rgba(110, 33, 48, 0) 68%),
+    radial-gradient(48% 44% at 8% 82%, rgba(176, 132, 86, 0.12) 0%, rgba(176, 132, 86, 0) 70%),
+    radial-gradient(rgba(110, 33, 48, 0.048) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+/* Crisp staggered welcome entrance (compositor-only) */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: heroRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Standalone Intro Page — cinematic interactive animations */
+@keyframes introRingCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introRingCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes introOrbitTilt {
+  0% { transform: rotateZ(0deg) rotateX(64deg) rotateY(-18deg); }
+  100% { transform: rotateZ(360deg) rotateX(64deg) rotateY(-18deg); }
+}
+
+@keyframes introOrbitTiltAlt {
+  0% { transform: rotateZ(360deg) rotateX(62deg) rotateY(22deg); }
+  100% { transform: rotateZ(0deg) rotateX(62deg) rotateY(22deg); }
+}
+
+@keyframes introGlowFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(38px, 24px) scale(1.16); }
+  66% { transform: translate(-18px, 34px) scale(0.94); }
+}
+
+@keyframes introGlowFloatAlt {
+  0%, 100% { transform: translate(0, 0) scale(1.06); }
+  33% { transform: translate(-34px, -26px) scale(0.92); }
+  66% { transform: translate(22px, -32px) scale(1.14); }
+}
+
+@keyframes introGlowCenter {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.45; }
+  50% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.85; }
+}
+
+@keyframes introPopIn {
+  0% { opacity: 0; transform: scale(0.25) rotate(-14deg); }
+  65% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  85% { transform: scale(0.96) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes introBob {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-13px) rotate(1.5deg); }
+}
+
+@keyframes introDraw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes introShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes introFoilSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 0.65; }
+  45% { opacity: 0; }
+  100% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes introSlideUp {
+  0% { opacity: 0; transform: translateY(22px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introLetterDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px) rotateX(-75deg) scale(0.7);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6px) rotateX(12deg) scale(1.06);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes introLetterWave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-14px) rotate(-4deg) scale(1.08); }
+  70% { transform: translateY(3px) rotate(2deg) scale(0.98); }
+}
+
+@keyframes introCtaGlow {
+  0%, 100% {
+    box-shadow:
+      0 14px 36px rgba(110, 33, 48, 0.3),
+      0 0 0 0 rgba(176, 132, 86, 0.38);
+  }
+  50% {
+    box-shadow:
+      0 18px 46px rgba(176, 132, 86, 0.42),
+      0 0 0 10px rgba(176, 132, 86, 0);
+  }
+}
+
+@keyframes introShockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(5.8);
+    opacity: 0;
+  }
+}
+
+@keyframes introCurtainTop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-102%); }
+}
+
+@keyframes introCurtainBottom {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(102%); }
+}
+
+.intro-ring-cw {
+  animation: introRingCW 44s linear infinite;
+}
+
+.intro-ring-ccw {
+  animation: introRingCCW 32s linear infinite;
+}
+
+.intro-ring-fast {
+  animation: introRingCW 14s linear infinite;
+}
+
+.intro-orbit-3d {
+  animation: introOrbitTilt 18s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.intro-orbit-3d-alt {
+  animation: introOrbitTiltAlt 23s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.intro-glow-blob {
+  animation: introGlowFloat 12s ease-in-out infinite;
+}
+
+.intro-glow-blob-alt {
+  animation: introGlowFloatAlt 14s ease-in-out infinite;
+}
+
+.intro-glow-center {
+  animation: introGlowCenter 5.5s ease-in-out infinite;
+}
+
+.intro-pop {
+  animation: introPopIn 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.intro-node-btn {
+  animation:
+    introPopIn 0.68s cubic-bezier(0.22, 1.35, 0.36, 1) var(--pop-delay, 0s) both,
+    introBob var(--bob-dur, 5.5s) ease-in-out var(--bob-delay, 0s) infinite;
+}
+
+.intro-node-btn:hover {
+  animation-play-state: running, paused;
+}
+
+.intro-draw-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: introDraw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+.intro-draw-circle {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: introDraw 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.intro-shimmer-text {
+  background: linear-gradient(110deg, #6E2130 12%, #B08456 42%, #D4AE7A 52%, #6E2130 85%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.08em 0.08em 0.28em 0.06em;
+  margin: -0.08em -0.08em -0.24em -0.06em;
+  line-height: 1.15;
+  animation: introShimmer 4.8s ease-in-out infinite;
+}
+
+.intro-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: introLetterDrop 0.8s cubic-bezier(0.18, 1.3, 0.35, 1) var(--letter-delay, 0s) both;
+  transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1), color 0.2s ease;
+}
+
+.intro-letter:hover {
+  transform: translateY(-14px) rotate(-5deg) scale(1.12);
+}
+
+.intro-letter.is-waving {
+  animation: introLetterWave 0.65s cubic-bezier(0.22, 1.25, 0.36, 1) var(--wave-delay, 0s) both;
+}
+
+.intro-foil-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-foil-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 253, 250, 0.42),
+    rgba(176, 132, 86, 0.28),
+    transparent
+  );
+  animation: introFoilSweep 5.5s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+
+.intro-slide-up {
+  animation: introSlideUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-cta-pulse {
+  animation:
+    introSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both,
+    introCtaGlow 2.8s ease-in-out 1.6s infinite;
+}
+
+.intro-shockwave {
+  animation: introShockwave 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intro-stage {
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: circle(155% at var(--exit-x, 50%) var(--exit-y, 50%));
+  will-change: transform, opacity, clip-path;
+}
+
+.intro-stage-exit {
+  opacity: 0;
+  transform: scale(1.08);
+  clip-path: circle(0% at var(--exit-x, 50%) var(--exit-y, 50%));
+  pointer-events: none;
+}
+
+/* Fine architectural dot texture for editorial surfaces */
+.paper-grain-surface {
+  background-image: radial-gradient(rgba(110, 33, 48, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Gentle scroll reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Rotating focus phrase animation in Hero */
+@keyframes phraseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-phrase-in {
+  animation: phraseIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle panel content swap */
+@keyframes panelSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-swap {
+  animation: panelSwap 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slow, refined editorial marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate(0);
+  }
+  100% {
+    transform: translate(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Tactile book cover fallback hover */
+.book-cover-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-cover-3d:hover {
+  transform: perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(-4px);
+  box-shadow: 18px 24px 44px rgba(28, 24, 23, 0.22);
+}
+
+/* Interactive 3D book flip between front and back cover */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Elevated interactive card hover */
+.interactive-card {
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(28, 24, 23, 0.067);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track,
+  .hero-rise,
+  .intro-ring-cw,
+  .intro-ring-ccw,
+  .intro-ring-fast,
+  .intro-orbit-3d,
+  .intro-orbit-3d-alt,
+  .intro-glow-blob,
+  .intro-glow-blob-alt,
+  .intro-glow-center,
+  .intro-pop,
+  .intro-node-btn,
+  .intro-draw-line,
+  .intro-draw-circle,
+  .intro-shimmer-text,
+  .intro-letter,
+  .intro-slide-up,
+  .intro-cta-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .intro-shockwave,
+  .intro-foil-sweep::after {
+    display: none !important;
+  }
+
+  .book-cover-3d:hover,
+  .interactive-card:hover {
+    transform: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
