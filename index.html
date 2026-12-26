@@ -33,6 +33,38 @@
   </head>
   <body class="bg-[#FAF6F0] text-[#1C1817] antialiased selection:bg-[#6E2130] selection:text-[#FAF6F0]">
     <div id="root"></div>
+    <script>
+      (function () {
+        function showBootFallback() {
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length > 0) return;
+          var box = document.createElement('div');
+          box.style.cssText = 'min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#FAF6F0;color:#1C1817;font-family:"DM Sans",system-ui,sans-serif;text-align:center;';
+          var h = document.createElement('h1');
+          h.textContent = 'Preview is temporarily busy';
+          h.style.cssText = 'font-family:"Cormorant Garamond",Georgia,serif;color:#6E2130;font-size:28px;font-weight:500;margin:0 0 10px;';
+          var p = document.createElement('p');
+          p.textContent = 'Please wait a few seconds and tap Reload to view the portfolio.';
+          p.style.cssText = 'max-width:420px;font-size:14px;line-height:1.5;color:#4B433E;margin:0 0 20px;';
+          var b = document.createElement('button');
+          b.textContent = 'Reload';
+          b.style.cssText = 'background:#6E2130;color:#FAF6F0;border:0;padding:10px 26px;font-size:14px;font-weight:500;cursor:pointer;';
+          b.onclick = function () { location.reload(); };
+          box.appendChild(h);
+          box.appendChild(p);
+          box.appendChild(b);
+          root.appendChild(box);
+        }
+        window.addEventListener('error', function (e) {
+          var el = e.target;
+          if (el && el !== window && el.tagName && el.tagName !== 'SCRIPT') return;
+          showBootFallback();
+        }, true);
+        window.addEventListener('unhandledrejection', function () {
+          showBootFallback();
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

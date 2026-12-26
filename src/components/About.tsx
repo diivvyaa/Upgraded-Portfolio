@@ -33,7 +33,7 @@ export function About() {
               <p className="mb-2.5 text-[12px] font-medium text-[#6C6158]">
                 Click a theme to explore
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                 {ABOUT.themes.map((theme, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -42,7 +42,7 @@ export function About() {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-pressed={isActive}
-                      className={`min-h-[40px] border px-4 py-2 text-[13.5px] font-medium transition-colors cursor-pointer ${
+                      className={`flex min-h-[42px] items-center justify-center border px-1.5 py-2 text-center text-[11px] font-medium leading-[1.2] tracking-[-0.01em] transition-colors cursor-pointer sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-[13.5px] sm:leading-normal sm:tracking-normal ${
                         isActive
                           ? 'border-[#6E2130] bg-[#6E2130] text-[#FAF6F0]'
                           : 'border-[#D8CEBE] bg-[#FFFDFA] text-[#1C1817] hover:border-[#6E2130] hover:text-[#6E2130]'

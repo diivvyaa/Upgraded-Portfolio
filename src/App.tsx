@@ -112,30 +112,36 @@ export default function App() {
     }
   }, []);
 
+  const snapScrollToTop = useCallback(() => {
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.requestAnimationFrame(() => {
+      html.style.scrollBehavior = prevBehavior;
+    });
+  }, []);
+
   useEffect(() => {
     if (showIntro) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
+      snapScrollToTop();
       setActiveSection('home');
     }
-  }, [showIntro]);
+  }, [showIntro, snapScrollToTop]);
 
   const handleEnterIntro = useCallback(() => {
     setShowIntro(false);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    snapScrollToTop();
     setActiveSection('home');
-  }, []);
+  }, [snapScrollToTop]);
 
   const handleOpenIntro = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    snapScrollToTop();
     setActiveSection('home');
     setShowIntro(true);
-  }, []);
+  }, [snapScrollToTop]);
 
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#1C1A19]">

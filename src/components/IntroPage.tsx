@@ -173,7 +173,9 @@ export function IntroPage({ onEnter }: IntroPageProps) {
   const triggerEnter = useCallback(
     (clientX?: number, clientY?: number) => {
       if (leaving) return;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
         onEnter();
         return;
@@ -228,7 +230,9 @@ export function IntroPage({ onEnter }: IntroPageProps) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
     let rafId = 0;
@@ -257,9 +261,6 @@ export function IntroPage({ onEnter }: IntroPageProps) {
         phase: Math.random() * Math.PI * 2,
       }));
     };
-
-    resize();
-    window.addEventListener('resize', resize);
 
     // Celebratory welcome burst shortly after landing!
     const introTimer = window.setTimeout(() => {
@@ -375,7 +376,14 @@ export function IntroPage({ onEnter }: IntroPageProps) {
       rafId = window.requestAnimationFrame(render);
     };
 
-    rafId = window.requestAnimationFrame(render);
+    try {
+      resize();
+      window.addEventListener('resize', resize);
+      rafId = window.requestAnimationFrame(render);
+    } catch {
+      window.clearTimeout(introTimer);
+      return;
+    }
 
     return () => {
       window.clearTimeout(introTimer);
